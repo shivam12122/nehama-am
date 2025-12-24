@@ -1,0 +1,500 @@
+:root {
+    /* Theme: Dark Room */
+    --bg-dark: #0a0a0a;
+    --spotlight: radial-gradient(circle at center, #2a2a2a 0%, #000000 70%);
+    --flame-color: #ff9d00;
+    --flame-glow: #ff5500;
+
+    /* Theme: Celebration */
+    --bg-celebrate: #111;
+    /* Will use radial gradient dynamically */
+    --primary-color: #ff3366;
+    --accent-color: #00f2ff;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+
+    /* Typography */
+    --font-heading: 'Outfit', sans-serif;
+    --font-code: 'Space Mono', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none;
+    /* Hide default cursor globally */
+}
+
+body {
+    background: #000;
+    color: #fff;
+    font-family: var(--font-heading);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* --- Section 1: The Dark Room --- */
+#dark-room {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--spotlight);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1.5s ease-out;
+    z-index: 10;
+}
+
+/* CSS Cake Drawing */
+.cake-container {
+    position: relative;
+    transform: scale(1.5);
+    margin-top: 50px;
+}
+
+.plate {
+    width: 250px;
+    height: 10px;
+    background: #ccc;
+    border-radius: 5px;
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.cake {
+    position: relative;
+    width: 200px;
+    height: 140px;
+    margin: 0 auto;
+}
+
+.layer {
+    width: 100%;
+    height: 40px;
+    background: #5d4037;
+    /* Chocolate */
+    border-radius: 5px;
+    position: absolute;
+    border-bottom: 3px solid #3e2723;
+}
+
+.layer-bottom {
+    bottom: 0;
+    width: 200px;
+    left: 0;
+}
+
+.layer-middle {
+    bottom: 40px;
+    width: 180px;
+    left: 10px;
+    background: #795548;
+}
+
+.layer-top {
+    bottom: 80px;
+    width: 160px;
+    left: 20px;
+    background: #8d6e63;
+}
+
+.icing {
+    position: absolute;
+    top: 20px;
+    /* On top of top layer */
+    left: 20px;
+    width: 160px;
+    height: 20px;
+    background: #fce4ec;
+    /* Pink icing */
+    border-radius: 5px 5px 0 0;
+    z-index: 2;
+}
+
+.icing::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100%;
+    height: 15px;
+    background: radial-gradient(circle, #fce4ec 50%, transparent 60%);
+    background-size: 20px 20px;
+    background-position: 0 -10px;
+}
+
+/* Candle */
+.candle {
+    position: absolute;
+    top: -40px;
+    /* Sits on top */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 60px;
+    z-index: 5;
+}
+
+.wax {
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(45deg, #fff, #fff 5px, #ff3366 5px, #ff3366 10px);
+    border-radius: 2px;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.wick {
+    width: 2px;
+    height: 10px;
+    background: #333;
+    margin: 0 auto;
+    position: relative;
+    top: -5px;
+}
+
+.flame {
+    width: 16px;
+    height: 24px;
+    background: var(--flame-color);
+    border-radius: 50% 50% 20% 20%;
+    position: absolute;
+    top: -25px;
+    left: 0;
+    opacity: 0;
+    /* Initially hidden */
+    transform-origin: 50% 90%;
+    box-shadow: 0 0 10px var(--flame-glow), 0 0 30px var(--flame-glow);
+    transition: opacity 0.3s;
+}
+
+.flame.lit {
+    opacity: 1;
+    animation: flicker 0.1s infinite alternate;
+}
+
+@keyframes flicker {
+    0% {
+        transform: scale(1) rotate(-2deg);
+    }
+
+    100% {
+        transform: scale(1.1) rotate(2deg);
+    }
+}
+
+.instruction-text {
+    margin-top: 80px;
+    font-family: var(--font-code);
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    opacity: 0.8;
+}
+
+/* Matchstick Cursor */
+#matchstick-cursor {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1000;
+    width: 80px;
+    /* Long stick */
+    height: 80px;
+    /* Container size */
+    top: 0;
+    left: 0;
+    transform-origin: center;
+}
+
+.match-stick {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 60px;
+    height: 4px;
+    background: #d7ccc8;
+    transform: rotate(-45deg);
+    /* Angle relevant to hand holding */
+}
+
+.match-head {
+    position: absolute;
+    top: 25px;
+    /* Adjust based on valid angle */
+    left: 25px;
+    width: 10px;
+    height: 12px;
+    background: #b71c1c;
+    /* Dark red sulfur */
+    border-radius: 50%;
+    z-index: 2;
+    transform: rotate(-45deg);
+}
+
+.match-head.lit {
+    background: #ff5500;
+    box-shadow: 0 0 10px #ff5500, 0 0 20px #ffcc00;
+}
+
+/* --- Section 2: Celebration Overlay --- */
+#celebration-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #1a1a2e 0%, #000 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
+    transition: opacity 2s ease-in;
+    z-index: 5;
+    cursor: default;
+    /* Restore cursor here, or use auto */
+}
+
+#celebration-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+#confetti-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.content-wrapper {
+    text-align: center;
+    z-index: 10;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 1s ease-out 1s;
+    /* Delay for reveal */
+}
+
+#celebration-overlay:not(.hidden) .content-wrapper {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+h1 {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 30px;
+    text-shadow: 0 0 20px rgba(255, 51, 102, 0.5);
+}
+
+.highlight {
+    color: var(--accent-color);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 500px;
+    margin: 0 auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.code-decoration {
+    font-family: var(--font-code);
+    font-size: 0.9rem;
+    color: #4caf50;
+    /* Terminal green */
+    text-align: left;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.code-line {
+    display: block;
+}
+
+.indent {
+    padding-left: 20px;
+}
+
+.message {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: #eee;
+}
+
+.signature {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: #888;
+}
+
+/* Animations included in transitions */
+.hidden {
+    display: none !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .content-wrapper {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    .cake-container {
+        transform: scale(1.2);
+    }
+}
+
+/* --- Section 3: Terminal Screen --- */
+#terminal-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 20;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 40px;
+    font-family: var(--font-code);
+    color: #4caf50;
+    overflow: hidden;
+}
+
+.terminal-content {
+    width: 100%;
+    max-width: 800px;
+}
+
+.terminal-line {
+    margin-bottom: 5px;
+    opacity: 0.9;
+    text-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+}
+
+.cursor-blink {
+    display: inline-block;
+    width: 10px;
+    height: 1.2em;
+    background: #4caf50;
+    animation: blink 1s infinite;
+    vertical-align: bottom;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+/* --- UI Controls --- */
+.icon-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s;
+    pointer-events: auto;
+    /* Ensure clickable */
+}
+
+.icon-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+/* --- 3D Tilt Effect Utilities --- */
+.content-wrapper {
+    perspective: 1000px;
+    /* Helper for 3D */
+}
+
+.glass-card {
+    /* Existing styles remain, adding 3D support */
+    transform-style: preserve-3d;
+    transition: transform 0.1s ease-out;
+    /* Smooth follow */
+    will-change: transform;
+}
+
+.glass-card>* {
+    transform: translateZ(20px);
+    /* Pop out effect */
+}
+
+/* Responsive Audio Button */
+@media (max-width: 768px) {
+    #terminal-screen {
+        padding: 20px;
+        font-size: 0.9rem;
+    }
+
+    .icon-btn {
+        top: 10px;
+        right: 10px;
+    }
+}
+
+/* --- Falling Emoji Rain --- */
+.falling-emoji {
+    position: fixed;
+    top: -50px;
+    z-index: 6;
+    /* Behind terminal (20), on top of background */
+    font-size: 2rem;
+    pointer-events: none;
+    animation: fall linear forwards;
+    user-select: none;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
